@@ -1,0 +1,73 @@
+---
+title: "Day3: Questions 4 & 5"
+format: html
+editor: visual
+---
+
+## Exercise 4:
+
+Plot the function f(x) = sin(x) for x E \[-2,2\]
+
+```{r}
+x_points <- seq(-2,2,length.out=1000)
+y_func <- sin(x_points)
+
+plot(x_points, y_func, type = "l", main = "f(x) = sin(x)", xlab = "x", ylab= "sin(x)"
+     , col = "red", lwd=2)
+
+# Reference lines 
+abline(h = 0, lty = 2, col = "blue")  
+abline(v = 0, lty = 2, col = "blue")
+```
+
+## Exercise 5: QQ Plot
+
+Generate 1000 values from a t-distribution with 1 degree of freedom. Construct a QQ-plot with 95% probability bands (envelopes) to check whether the above values come from a standard normal distribution. You can only use use rnorm(), but not qnorm, dnorm, pnorm, or R’s qqplot functions.
+
+```{r}
+set.seed(123)
+n <- 1000
+x_t <- rt(n, df=1)
+
+x_sorted <- sort(x_t)
+
+z <- sort(rnorm(n))
+
+# QQ Plot:
+plot(
+  z, x_sorted,
+  pch = 20,
+  cex = 0.5,
+  ylim = c(-10,10),
+  xlab = "Theoretical Normal Quantiles",
+  ylab = "Sample Quantiles (t, df = 1)",
+  main = "QQ-plot: t(1) vs Normal"
+)
+abline(0, 1, col = "red", lwd = 2)
+
+# Constructing 95% probability envelopes:
+B <- 1000
+simulated_quantiles <- matrix(NA, nrow = n, ncol = B)
+
+for (b in 1:B){
+  simulated_quantiles[, b] <- sort(rnorm(n))
+}
+
+
+lower <- apply(simulated_quantiles, 1, quantile, probs = 0.025)
+upper <- apply(simulated_quantiles, 1, quantile, probs = 0.975)
+
+# Adding envelopes to the QQ plot:
+plot(
+  z, x_sorted,
+  pch = 20,
+  cex = 0.5,
+  ylim = c(-10,10),
+  xlab = "Theoretical Normal Quantiles",
+  ylab = "Sample Quantiles (t, df = 1)",
+  main = "QQ-plot with 95% Envelope"
+)
+lines(z, lower, col = "blue", lwd = 2)
+lines(z, upper, col = "blue", lwd =)
+abline(0, 1, col = "red", lwd = 2)
+```

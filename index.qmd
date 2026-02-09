@@ -1,0 +1,9 @@
+---
+title: "Content"
+format: html
+editor: visual
+---
+
+STA Honours 2026- Statistical Computing: Peer-Reviewed Assignment 1 Date: 09 February 2026
+
+This website contains my completed practicals: - Practical 1 - Day 3 Practical Questions 4 and 5 - Practical 4

@@ -1,0 +1,23 @@
+project:
+  type: website
+
+website:
+  title: "Assignment 1"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: prac1.qmd
+        text: Practical 1
+      - href: Day3.qmd
+        text: Day 3 Question 4 and 5
+      - href: prac4.qmd
+        text: Practical 4
+
+format:
+  html:
+    theme: cosmo
+
+
+
+

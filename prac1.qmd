@@ -1,0 +1,72 @@
+---
+title: "Practical 1"
+format: html
+editor: visual
+---
+
+## **Loading in the data set:**
+
+```{r}
+df_air <- airquality
+```
+
+## **1. Find all the rows with missing values:**
+
+```{r}
+which(!complete.cases(df_air))
+```
+
+## **2. Summary Statistics of Temperature:**
+
+```{r}
+cat("Mean:", mean(df_air$Temp), "\n")
+cat("Standard Deviation:", sd(df_air$Temp), "\n")
+cat("Min:", min(df_air$Temp), "\n")
+cat("Max:", max(df_air$Temp), "\n")
+```
+
+## **Summary Statistics of Ozone Level:**
+
+```{r}
+cat("Mean: ")
+mean(df_air$Ozone, na.rm=TRUE)
+cat("Standard Deviation:")
+sd(df_air$Ozone, na.rm=TRUE)
+cat("Min:")
+min(df_air$Ozone, na.rm=TRUE)
+cat("Max:")
+max(df_air$Ozone, na.rm=TRUE)
+```
+
+## **3. Simple Linear Regression Model:**
+
+### Load in Car data set:
+
+```{r}
+df_car <- cars
+```
+
+### Independent variable (Speed):
+
+```{r}
+x <- cbind(Intercept=1, speed=df_car$speed)
+
+```
+
+### Dependent Variable (Distance):
+
+```{r}
+y <- as.matrix(df_car$dist)
+```
+
+### Beta Calculation:
+
+```{r}
+solve(t(x) %*% x) %*% t(x) %*% y
+```
+
+## **4.Fitting the Regression model using LM():**
+
+```{r}
+summary(lm(dist ~ speed, data=df_car))
+```
