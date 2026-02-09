@@ -1,8 +1,10 @@
 project:
   type: website
+  output-dir: _site
 
 website:
   title: "Assignment 1"
+  site-url: ""
   navbar:
     left:
       - href: index.qmd
@@ -10,13 +12,34 @@ website:
       - href: prac1.qmd
         text: Practical 1
       - href: Day3.qmd
-        text: Day 3 Question 4 and 5
+        text: Day 3, Questions 4 and 5
       - href: prac4.qmd
-        text: Practical 4
+        text: Assignment 3
+    right:
+      - icon: github
+        aria-label: GitHub
+
+  page-footer:
+    left: "Submitted for AMathuba"
+    right: "Built with Quarto"
 
 format:
   html:
     theme: cosmo
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-fold: true
+    code-tools: true
+    code-copy: true
+    df-print: paged
+    smooth-scroll: true
+
+execute:
+  echo: true
+  warning: false
+  message: false
+
 
 
 
